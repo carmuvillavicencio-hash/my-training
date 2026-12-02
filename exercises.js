@@ -203,9 +203,9 @@ const POSES = {
   bulgarian: { h: [32, 9], t: '32,16 31,33', a: ['32,18 33,33'], l: ['31,33 44,38 44,56 50,56', '31,33 21,44 10,38'], m: ['3,41 15,41', '5,41 5,57', '13,41 13,57'], hand: [33, 35] },
   pistol: { h: [32, 16], t: '30,22 24,38', a: ['30,24 44,22'], l: ['24,38 36,42 28,56 35,56', '24,38 38,34 54,36'], m: ['48,57 48,14 44,14'], hand: [45, 21] },
   legpress: { h: [12, 28], t: '14,35 24,50', a: ['16,38 24,44'], l: ['24,50 38,32 48,30'], m: ['6,28 18,54 30,54', '48,16 56,34', '56,34 60,57', '6,57 60,57'], },
-  hack: { h: [20, 14], t: '22,21 28,38', a: ['23,23 18,14'], l: ['28,38 42,40 40,56 47,56'], m: ['14,8 32,48', '34,57 52,57'] },
+  hack: { h: [19, 10], t: '23,17 31,38', a: ['24,19 31,13'], l: ['31,38 46,33 44,51 51,50'], m: ['11,6 27,48', '18,15 28,12', '33,56 57,49', '27,48 27,57', '22,57 36,57'] },
   legext: { h: [20, 13], t: '20,20 24,42', a: ['22,25 30,41'], l: ['24,42 40,42 54,32 58,28'], m: ['14,16 18,48 38,48', '26,48 26,57', '14,57 38,57', '50,28 54,38'] },
-  legcurl: { h: [20, 13], t: '20,20 24,42', a: ['22,25 30,38'], l: ['24,42 42,40 40,56 46,56'], m: ['14,16 18,48 34,48', '24,48 24,57', '14,57 34,57', '38,52 46,50'] },
+  legcurl: { h: [21, 11], t: '21,18 22,41', a: ['22,22 30,38'], l: ['22,41 44,41 36,54'], m: ['13,12 15,47', '15,47 46,47', '28,47 28,57', '18,57 40,57', '30,35 46,35'], roller: [33, 56] },
   legcurlLying: { h: [8, 40], t: '14,42 32,44', a: ['14,42 22,50'], l: ['32,44 48,44 54,28'], m: ['6,50 48,50', '14,50 14,57', '42,50 42,57', '50,28 58,28'] },
   lunge: { h: [30, 9], t: '30,16 30,33', a: ['30,18 31,32'], l: ['30,33 43,38 43,56 49,56', '30,33 22,45 12,55 16,57'], hand: [31, 34] },
   stepup: { h: [28, 8], t: '28,15 28,31', a: ['28,17 28,31'], l: ['28,31 42,32 42,43 49,43', '28,31 25,44 25,57 31,57'], m: ['36,44 56,44 56,57 36,57'], hand: [28, 33] },
@@ -322,6 +322,7 @@ function footArt(eq) {
 const pts = s => 'M' + s.trim().split(' ').join('L');
 const memo = new Map();
 export function exerciseIcon(ex, size = 48) {
+  if (!POSES[ex.pose]) { const rep = EXERCISES.find(y => y.muscle === ex.muscle) || EXERCISES[0]; ex = { ...ex, pose: rep.pose, eq: rep.eq }; }
   const key = (ex.pose || 'custom') + '|' + (ex.eq || '') + '|' + ex.muscle;
   let inner = memo.get(key);
   if (!inner) {
@@ -336,9 +337,17 @@ export function exerciseIcon(ex, size = 48) {
         const r = s.match(/^(\d+),(\d+) r(\d+)$/);
         return r ? `<circle cx="${r[1]}" cy="${r[2]}" r="${r[3]}" stroke="var(--gear)" stroke-width="2.4"/>` : `<path d="${pts(s)}" stroke="var(--gear)" stroke-width="2.4"/>`;
       }).join('');
-      inner = mach + gear(p, ex.eq) + part(p.l || [], hiLegs) + part([p.t], hiCore) + part(p.a || [], hiArms) + `<circle cx="${p.h[0]}" cy="${p.h[1]}" r="5" fill="currentColor" stroke="none"/>`;
+      const roll = p.roller ? `<circle cx="${p.roller[0]}" cy="${p.roller[1]}" r="3.5" fill="var(--gear)" stroke="none"/>` : '';
+      inner = mach + roll + gear(p, ex.eq) + part(p.l || [], hiLegs) + part([p.t], hiCore) + part(p.a || [], hiArms) + `<circle cx="${p.h[0]}" cy="${p.h[1]}" r="5" fill="currentColor" stroke="none"/>`;
     }
     memo.set(key, inner);
   }
   return `<svg class="fig" width="${size}" height="${size}" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${inner}</svg>`;
 }
+
+/* Íconos disponibles para elegir: una figura por combinación de postura y equipo */
+export const ICONS = (() => {
+  const m = new Map();
+  for (const x of EXERCISES) { const k = x.pose + '|' + x.eq; if (!m.has(k)) m.set(k, { key: k, pose: x.pose, eq: x.eq, muscle: x.muscle, names: [] }); m.get(k).names.push(x.name); }
+  return [...m.values()];
+})();

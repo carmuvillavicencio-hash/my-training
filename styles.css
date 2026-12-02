@@ -258,3 +258,49 @@ ol.steps{margin:0;padding-left:20px;font-size:14px;color:var(--ink2);display:fle
   .library-list .item{border-top:1px solid var(--line)}
 }
 .card .chip:not([aria-pressed=true]),#sheet .chip:not([aria-pressed=true]){background:var(--raise)}
+/* semanas */
+.weekhead{display:grid;grid-template-columns:44px minmax(0,1fr) 44px;align-items:center;gap:4px;margin:-6px -6px 0}
+.weekhead>div{text-align:center}
+.weekhead h2{font-size:16px;font-weight:600}
+.weekhead p{font-size:13px;color:var(--ink2)}
+.linkbtn{font-size:14px;font-weight:600;color:var(--accent-text);min-height:36px;align-self:center}
+ol.mini{list-style:none;margin:0;padding:0;display:flex;flex-direction:column}
+ol.mini li{display:flex;align-items:center;gap:10px;padding:6px 0;border-top:1px solid var(--line)}
+ol.mini li:first-child{border-top:0}
+ol.mini li span{min-width:0;display:flex;flex-direction:column}
+ol.mini b{font-weight:600;font-size:14.5px;overflow-wrap:anywhere}
+ol.mini small{font-size:12.5px;color:var(--ink2);overflow-wrap:anywhere}
+/* nota de la última vez */
+.last{display:flex;flex-direction:column;gap:2px}
+.lastnote{display:flex;gap:6px;align-items:flex-start;font-size:13.5px;color:var(--ink);background:var(--accent-soft);border-radius:8px;padding:5px 8px;margin-top:4px}
+.lastnote svg{flex:none;margin-top:2px;color:var(--accent-text)}
+.lastnote span{min-width:0;overflow-wrap:anywhere}
+/* íconos */
+.iconrow{display:flex;align-items:center;gap:12px;background:var(--surface);border-radius:12px;padding:8px 10px}
+.iconrow .thumb{width:60px;height:60px;background:#fff}
+.iconrow>div{flex:1;min-width:0}
+.iconrow small{display:block;font-size:13px;color:var(--ink2)}
+.iconrow .btn{width:auto;flex:none}
+.icongrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(96px,1fr));gap:8px}
+.icongrid button{background:var(--surface);border:1.5px solid transparent;border-radius:12px;padding:8px 4px 6px;display:flex;flex-direction:column;align-items:center;gap:4px;font-size:11.5px;line-height:1.2;text-align:center;min-width:0}
+.icongrid button span{overflow-wrap:anywhere;color:var(--ink2)}
+.icongrid em{font-style:normal;color:var(--ink3)}
+.icongrid button[aria-pressed=true]{border-color:var(--accent-line);background:var(--accent-soft)}
+.icongrid .empty{grid-column:1/-1}
+/* ejercicios extra */
+.picks{display:flex;flex-direction:column;gap:6px}
+.pickrow{display:flex;align-items:center;gap:10px;padding:8px 10px;border-radius:10px;background:var(--surface);min-height:52px;width:100%}
+.pickrow .txt{flex:1;min-width:0}
+.pickrow b{display:block;font-weight:600;overflow-wrap:anywhere}
+.pickrow small{font-size:12.5px;color:var(--ink2)}
+.box{flex:none;width:26px;height:26px;border-radius:7px;border:1.5px solid var(--ink3);display:grid;place-items:center;color:transparent}
+.box svg{width:18px;height:18px}
+.pickrow[aria-pressed=true] .box{background:var(--accent);border-color:var(--accent);color:var(--ink)}
+/* progreso */
+.prog-row{align-items:flex-start}
+.prog-row .thumb{margin-top:2px}
+.sets-line{display:block;font-size:13.5px;font-weight:600;margin-top:2px;overflow-wrap:anywhere}
+.prog-row .side{flex:none;display:flex;flex-direction:column;align-items:flex-end;gap:5px;font-size:12.5px;font-weight:600;max-width:42%}
+.prog-row .side .d{font-size:12.5px}
+.chart text.val{fill:var(--ink);font-weight:600;font-size:11.5px}
+.hint b{font-weight:700}
